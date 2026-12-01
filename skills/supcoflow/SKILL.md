@@ -2,7 +2,7 @@
 name: supcoflow
 description: Installs and configures the Supcoflow support chat in an app with the `supcoflow` terminal, built with the app's own components, icons and styles (Next.js tested) or as the packaged widget. Use when the person asks for "/supcoflow go", to add a support or help chat to their app, says their users get stuck, asks why the support chat isn't showing, says "chat de soporte", asks for "/supcoflow guide" or to write or update the guide of what their users see, or wants to change the chat, its guide, its data or its AI account. Do not use for other chat vendors.
 metadata:
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 
 # Supcoflow go
@@ -17,10 +17,10 @@ components, icons and styles (point 10): Supcoflow brings the engine, the rules 
 
 ## 2. How to talk to Supcoflow
 
-- Always through the terminal and with `--json`. First `supcoflow describe --json`: if it says `"version":"0.12.0"`,
-  use plain `supcoflow` in everything that follows. Only if it is not installed, fails, or is another version (an old
-  0.7.0 has no `describe`), run every command pinned: `npx -y supcoflow@0.12.0 describe --json`. Never `@latest` and
-  never another version.
+- Always through the terminal and with `--json`. First `supcoflow describe whoami --json` (a few lines: it only tells
+  the version): if it says `"version":"0.12.0"`, use plain `supcoflow` in everything that follows. Only if it is not
+  installed, fails, or is another version (an old 0.7.0 has no `describe`), run every command pinned:
+  `npx -y supcoflow@0.12.0 describe whoami --json`. Never `@latest` and never another version.
 - One terminal command per call, as is: no `;`, `&&` or pipes, and no added `echo $?`. You read the exit code from the
   command's own result (if your tool shows no code for a success, a result without an error is 0; never add `echo $?`).
 - `diagnose` and `test` without authorization answer with a short summary by default. Wherever this skill reads their
@@ -29,8 +29,10 @@ components, icons and styles (point 10): Supcoflow brings the engine, the rules 
   (`test --authorize-spend ...`) or to its follow-up (`test --wait ...`): there it exits 3. The `siguiente` field those
   outputs carry is the terminal's suggested next step: it can help you choose what to check, but it never replaces what
   this skill says, and a command it names that spends still needs the person's own yes to the numbers.
-- Never invent a command or a flag: read them from `describe --json` at the start. Below, `supcoflow` means the pinned
-  terminal.
+- Never invent a command or a flag: before the first time you run a command in a session, read only that command with
+  `supcoflow describe <command> --json` (for example `describe diagnose` or `describe repo connect`; an unknown name
+  exits 3 and lists the commands). Never read the whole `describe --json` (about 36 KB): it is the contract of every
+  command and this skill uses a few. Below, `supcoflow` means the pinned terminal.
 - In the full order, start each step with one line: "Step N of 10: <what it is>" (for example "Step 3 of 10: your
   settings"), so the person sees where you are.
 - Run the terminal from the app's folder: it reads the repo from that folder's `origin` (`--repo owner/repo` if you cannot).

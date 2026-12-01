@@ -514,11 +514,17 @@ describe("el texto está en inglés", () => {
   it("conserva «hablale a la persona en su idioma» (la charla del asistente no es el producto)", () => {
     expect(P(skillMd)).toMatch(/Talk to the person in the language they use/);
   });
-  it("la skill es la 0.8.0 y fija la terminal 0.12.0", () => {
-    expect((encabezadoYaml(skillMd).metadata as Record<string, string>).version).toBe("0.8.0");
+  it("la skill es la 0.8.1 y fija la terminal 0.12.0", () => {
+    expect((encabezadoYaml(skillMd).metadata as Record<string, string>).version).toBe("0.8.1");
     expect(describir.version).toBe("0.12.0");
-    expect(P(skillMd)).toContain("npx -y supcoflow@0.12.0 describe --json");
+    expect(P(skillMd)).toContain("npx -y supcoflow@0.12.0 describe whoami --json");
     expect(P(skillMd)).toContain('if it says `"version":"0.12.0"`');
+  });
+  it("la skill no manda leer el describe entero: consulta `describe <comando>` (unos 500 a 1.000 tokens)", () => {
+    for (const { ruta, texto } of textosDeLaSkill)
+      expect(texto.match(/describe --json/g) ?? [], ruta).toEqual(ruta.endsWith("SKILL.md") ? ["describe --json"] : []);
+    expect(P(skillMd)).toContain("`supcoflow describe <command> --json`");
+    expect(P(skillMd)).toContain("Never read the whole `describe --json`");
   });
   it("el vector de describe no trae ni un nombre de comando ni de flag castellano", () => {
     const crudo = leer(RAIZ, "test", "vectores", "describe-0.12.0.json");
@@ -848,8 +854,8 @@ describe("el README de la instalación (1A.1, fricción 1)", () => {
   it("no pide reiniciar Claude Code (no hay evidencia)", () => {
     expect(readme).not.toMatch(/reinici|restart/i);
   });
-  it("la versión es la 0.8.0, fija la terminal 0.12.0 y avisa que 1B queda para una versión posterior a la 0.8.0", () => {
-    expect(readme).toMatch(/La skill es la `0\.8\.0`/);
+  it("la versión es la 0.8.1, fija la terminal 0.12.0 y avisa que 1B queda para una versión posterior a la 0.8.0", () => {
+    expect(readme).toMatch(/La skill es la `0\.8\.1`/);
     expect(readme).toMatch(/Fija la terminal en `npx -y supcoflow@0\.12\.0`/);
     expect(readme).toMatch(/1B.*queda para una versión posterior a la `0\.8\.0`/);
   });
@@ -2136,7 +2142,7 @@ describe("0.7.0: preguntas con opciones, navegador abierto, valores por defecto,
     expect(paso4).not.toMatch(/Not now \(recommended\)/);
   });
   it("la terminal sigue fijada a la 0.12.0", () => {
-    expect(P(skillMd)).toContain("npx -y supcoflow@0.12.0 describe --json");
+    expect(P(skillMd)).toContain("npx -y supcoflow@0.12.0 describe whoami --json");
     expect(describir.version).toBe("0.12.0");
   });
 });
