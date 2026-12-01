@@ -910,10 +910,10 @@ describe("el README de la instalación (1A.1, fricción 1)", () => {
   it("no pide reiniciar Claude Code (no hay evidencia)", () => {
     expect(readme).not.toMatch(/reinici|restart/i);
   });
-  it("la versión es la 0.8.1, fija la terminal 0.12.0 y avisa que 1B queda para una versión posterior a la 0.8.0", () => {
+  it("la versión es la 0.8.1, fija la terminal 0.12.0 y avisa que 1B queda para una versión posterior a la 0.8.1", () => {
     expect(readme).toMatch(/La skill es la `0\.8\.1`/);
     expect(readme).toMatch(/Fija la terminal en `npx -y supcoflow@0\.12\.0`/);
-    expect(readme).toMatch(/1B.*queda para una versión posterior a la `0\.8\.0`/);
+    expect(readme).toMatch(/1B.*queda para una versión posterior a la `0\.8\.1`/);
   });
   it("la 0.5.0 se publicó después de la terminal 0.10.0 en npm, y lo dice el README", () => {
     expect(readme).toMatch(/La `0\.5\.0` se publicó el 2026-11-04, después de la terminal `0\.10\.0` en npm/);
