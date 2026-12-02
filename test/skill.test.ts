@@ -551,8 +551,8 @@ describe("el texto está en inglés", () => {
   it("conserva «hablale a la persona en su idioma» (la charla del asistente no es el producto)", () => {
     expect(P(skillMd)).toMatch(/Talk to the person in the language they use/);
   });
-  it("la skill es la 0.8.2 y fija la terminal 0.12.1", () => {
-    expect((encabezadoYaml(skillMd).metadata as Record<string, string>).version).toBe("0.8.2");
+  it("la skill es la 0.8.3 y fija la terminal 0.12.1", () => {
+    expect((encabezadoYaml(skillMd).metadata as Record<string, string>).version).toBe("0.8.3");
     expect(describir.version).toBe("0.12.1");
     expect(consultasDeDescribe(skillMd)).toContainEqual(expect.objectContaining({ objetivo: "whoami", version: describir.version }));
     expect(P(skillMd)).toContain('if it says `"version":"0.12.1"`');
@@ -654,6 +654,14 @@ describe("la escena de la landing (spec §10)", () => {
     expect(P(p5)).toMatch(/`supcoflow data set --allow user_id,user_role[^`]*page_and_browser[^`]*screenshots[^`]*elements[^`]*`/);
     expect(P(p5)).toMatch(/`supcoflow data set --allow page_and_browser`/);
     expect(P(p5)).toMatch(/`supcoflow data set --allow nothing`/);
+  });
+  it("paso 3: un acuerdo sin fijar es `acuerdo_fijado: false` (motor actual) o `acuerdo: null` (motor viejo), y entra en la confirmación del punto 5", () => {
+    const orden = P(seccion(skillMd, /^The full order:/m, /^Testing beyond that/m));
+    const paso3 = orden.match(/3\. `supcoflow config --json`[^]*?(?= 4\. `supcoflow agents show)/)?.[0] ?? "";
+    expect(paso3).toMatch(/`acuerdo_fijado: false` or `acuerdo: null`/);
+    expect(paso3).toMatch(/data agreement is not set/);
+    expect(paso3).toMatch(/`politica\.fijada_en: null`\s+means the policy is not set/);
+    expect(paso3).toMatch(/goes in the confirmation\s+of point 5/);
   });
   it("la pregunta de datos conserva la salvedad de hoy (1A): el acuerdo no frena lo que ve la IA del chat", () => {
     const p5 = seccion(skillMd, /^## 5\./m, /^## 6\./m);
@@ -910,10 +918,10 @@ describe("el README de la instalación (1A.1, fricción 1)", () => {
   it("no pide reiniciar Claude Code (no hay evidencia)", () => {
     expect(readme).not.toMatch(/reinici|restart/i);
   });
-  it("la versión es la 0.8.2, fija la terminal 0.12.1 y avisa que 1B queda para una versión posterior a la 0.8.2", () => {
-    expect(readme).toMatch(/La skill es la `0\.8\.2`/);
+  it("la versión es la 0.8.3, fija la terminal 0.12.1 y avisa que 1B queda para una versión posterior a la 0.8.3", () => {
+    expect(readme).toMatch(/La skill es la `0\.8\.3`/);
     expect(readme).toMatch(/Fija la terminal en `npx -y supcoflow@0\.12\.1`/);
-    expect(readme).toMatch(/1B.*queda para una versión posterior a la `0\.8\.2`/);
+    expect(readme).toMatch(/1B.*queda para una versión posterior a la `0\.8\.3`/);
   });
   it("la 0.5.0 se publicó después de la terminal 0.10.0 en npm, y lo dice el README", () => {
     expect(readme).toMatch(/La `0\.5\.0` se publicó el 2026-11-04, después de la terminal `0\.10\.0` en npm/);
