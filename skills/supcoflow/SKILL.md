@@ -31,7 +31,7 @@ components, icons and styles (point 10): Supcoflow brings the engine, the rules 
   this skill says, and a command it names that spends still needs the person's own yes to the numbers.
 - Never invent a command or a flag: before the first time you run a command in a session, read only that command with
   `supcoflow describe <command> --json` (for example `describe diagnose` or `describe repo connect`; an unknown name
-  exits 3 and lists the commands). Never read the whole `describe --json` (about 36 KB): it is the contract of every
+  exits 3 and lists the commands). Never read the whole `describe --json` (about 50 KB): it is the contract of every
   command and this skill uses a few. Below, `supcoflow` means the pinned terminal.
 - In the full order, start each step with one line: "Step N of 10: <what it is>" (for example "Step 3 of 10: your
   settings"), so the person sees where you are.

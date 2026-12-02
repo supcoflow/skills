@@ -558,7 +558,7 @@ describe("el texto está en inglés", () => {
     expect(P(skillMd)).toContain('if it says `"version":"0.12.1"`');
   });
   it.each(textosDeLaSkill)(
-    "$ruta: cada `describe` que manda correr nombra un comando del vector, nunca el describe entero (unos 500 a 1.000 tokens, no 36 KB)",
+    "$ruta: cada `describe` que manda correr nombra un comando del vector, nunca el describe entero (unos 500 a 1.000 tokens, no 50 KB)",
     ({ texto }) => {
       expect(consultasDeDescribeMalas(texto)).toEqual([]);
     },
@@ -578,7 +578,7 @@ describe("el texto está en inglés", () => {
     expect(consultasDeDescribeMalas("`supcoflow describe whoami --json`")).toEqual([]);
     expect(consultasDeDescribeMalas("`npx -y supcoflow@0.12.1 describe repo connect --json`")).toEqual([]);
     expect(consultasDeDescribeMalas("`supcoflow describe <command> --json`")).toEqual([]);
-    expect(consultasDeDescribeMalas("Never read the whole\n  `describe --json` (about 36 KB).")).toEqual([]);
+    expect(consultasDeDescribeMalas("Never read the whole\n  `describe --json` (about 50 KB).")).toEqual([]);
     expect(consultasDeDescribeMalas("`supcoflow whoami --json` and `.supcoflow/describe`")).toEqual([]);
     expect(consultasDeDescribeMalas("an old 0.7.0 has no `describe`")).toEqual([]);
   });
@@ -2203,9 +2203,9 @@ describe("0.7.0: preguntas con opciones, navegador abierto, valores por defecto,
   });
 });
 
-// Skill 0.8.0: terminal 0.12.1 (salidas cortas). `diagnose` y `test` sin autorización devuelven un resumen; la skill pide
+// Skill 0.8.0: terminal 0.12.0 (salidas cortas). `diagnose` y `test` sin autorización devuelven un resumen; la skill pide
 // `--full` donde lee listas, política, cuentas y impedimentos de la máquina, y nunca en el gasto real ni en el seguimiento.
-describe("la terminal 0.12.1: --full donde la skill lee el detalle (skill 0.8.0)", () => {
+describe("la terminal 0.12.0: --full donde la skill lee el detalle (skill 0.8.0)", () => {
   const textos = () => [skillMd, ...readdirSync(join(CARPETA, "referencias")).map((f) => leer(CARPETA, "referencias", f))];
   const comando = (nombre: string) => describir.comandos.find((c) => c.nombre === nombre)!;
   it("la terminal tiene --full en diagnose y en test", () => {
