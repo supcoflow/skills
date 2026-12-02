@@ -2,7 +2,7 @@
 name: supcoflow
 description: Installs and configures the Supcoflow support chat in an app with the `supcoflow` terminal, built with the app's own components, icons and styles (Next.js tested) or as the packaged widget. Use when the person asks for "/supcoflow go", to add a support or help chat to their app, says their users get stuck, asks why the support chat isn't showing, says "chat de soporte", asks for "/supcoflow guide" or to write or update the guide of what their users see, or wants to change the chat, its guide, its data or its AI account. Do not use for other chat vendors.
 metadata:
-  version: "0.8.2"
+  version: "0.8.3"
 ---
 
 # Supcoflow go
@@ -110,8 +110,9 @@ The full order:
    `supcoflow project create --json`, and say: "Connected. Created the project <slug>." If `project show` (before
    `repo connect`) or `project create` exits 4 with `contexto_incoherente` (the repo's owner is not the GitHub account
    of your key, or the account has no GitHub), stop and say its message: it is a possible mismatch, not proof.
-3. `supcoflow config --json`: what is already set is not asked again. Only what is set counts: `acuerdo: null` or
-   `politica.fijada_en: null` means not set (even if it says `modo: "relevar"`) → it goes in the confirmation of
+3. `supcoflow config --json`: what is already set is not asked again. Only what is set counts: `acuerdo_fijado: false` or `acuerdo: null` (an older
+   engine's shape) means the data agreement is not set (the engine's default is closed), and `politica.fijada_en: null`
+   means the policy is not set (even if it says `modo: "relevar"`) → it goes in the confirmation of
    point 5 (its defaults are the proposal; investigating, which spends, is never the default).
 4. `supcoflow agents show --json` (it only reads, and exits 0 even when an account is missing): the AI account of each agent,
    `agentes[].estado` for `chat` and `triaje` (the triage agent): `lista`, `rechazada`, `sin_saldo` or `falta`. Say each one in
