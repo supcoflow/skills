@@ -2,7 +2,7 @@
 name: supcoflow
 description: Installs and configures the Supcoflow support chat in an app with the `supcoflow` terminal, built with the app's own components, icons and styles (Next.js tested) or as the packaged widget. Use when the person asks for "/supcoflow go", to add a support or help chat to their app, says their users get stuck, asks why the support chat isn't showing, says "chat de soporte", asks for "/supcoflow guide" or to write or update the guide of what their users see, or wants to change the chat, its guide, its data or its AI account. Do not use for other chat vendors.
 metadata:
-  version: "0.8.1"
+  version: "0.8.2"
 ---
 
 # Supcoflow go
@@ -18,9 +18,9 @@ components, icons and styles (point 10): Supcoflow brings the engine, the rules 
 ## 2. How to talk to Supcoflow
 
 - Always through the terminal and with `--json`. First `supcoflow describe whoami --json` (a few lines: it only tells
-  the version): if it says `"version":"0.12.0"`, use plain `supcoflow` in everything that follows. Only if it is not
+  the version): if it says `"version":"0.12.1"`, use plain `supcoflow` in everything that follows. Only if it is not
   installed, fails, or is another version (an old 0.7.0 has no `describe`), run every command pinned:
-  `npx -y supcoflow@0.12.0 describe whoami --json`. Never `@latest` and never another version.
+  `npx -y supcoflow@0.12.1 describe whoami --json`. Never `@latest` and never another version.
 - One terminal command per call, as is: no `;`, `&&` or pipes, and no added `echo $?`. You read the exit code from the
   command's own result (if your tool shows no code for a success, a result without an error is 0; never add `echo $?`).
 - `diagnose` and `test` without authorization answer with a short summary by default. Wherever this skill reads their

@@ -37,7 +37,7 @@ function leerDescribe(archivo: string): Describir {
     flags_globales: crudo.global_flags ?? crudo.flags_globales,
   };
 }
-const describir: Describir = leerDescribe("describe-0.12.0.json");
+const describir: Describir = leerDescribe("describe-0.12.1.json");
 
 // ---------------------------------------------------------------------------------
 // YAML mínimo: el encabezado de una skill es chico y fijo (escalares y UN nivel
@@ -300,7 +300,7 @@ describe("los comandos y flags contra describir", () => {
     expect(comandosInventados("`supcoflow probar --json`")).toEqual(["probar"]);
   });
   it("control: lo válido pasa", () => {
-    expect(comandosInventados("```\nnpx -y supcoflow@0.12.0 guide publish --json\n```")).toEqual([]);
+    expect(comandosInventados("```\nnpx -y supcoflow@0.12.1 guide publish --json\n```")).toEqual([]);
     expect(comandosInventados("`supcoflow install record --skill 0.1.0`")).toEqual([]);
     expect(comandosInventados("`supcoflow --json widget`")).toEqual([]);
     expect(comandosInventados("`supcoflow whoami | cat`")).toEqual([]);
@@ -353,12 +353,12 @@ describe("la versión de la terminal", () => {
   });
 });
 
-describe("el vector de describe es el de la terminal 0.12.0 (T9, cuenta de IA)", () => {
-  const crudo = leer(RAIZ, "test", "vectores", "describe-0.12.0.json");
+describe("el vector de describe es el de la terminal 0.12.1 (T9, cuenta de IA)", () => {
+  const crudo = leer(RAIZ, "test", "vectores", "describe-0.12.1.json");
   const nombresDeArchivo = readdirSync(join(RAIZ, "test", "vectores"));
-  it("hay un único vector de describe y es el de la 0.12.0", () => {
-    expect(nombresDeArchivo.filter((f) => f.startsWith("describe-"))).toEqual(["describe-0.12.0.json"]);
-    expect(JSON.parse(crudo).version).toBe("0.12.0");
+  it("hay un único vector de describe y es el de la 0.12.1", () => {
+    expect(nombresDeArchivo.filter((f) => f.startsWith("describe-"))).toEqual(["describe-0.12.1.json"]);
+    expect(JSON.parse(crudo).version).toBe("0.12.1");
   });
   it("lo que la skill nombra de la 0.8.1 sigue en lo que la terminal dice: maquina, intento_pendiente, contexto_incoherente y el remoto supcoflow", () => {
     for (const nombre of ["maquina", "intento_pendiente", "contexto_incoherente", "proyecto_del_clon_distinto", "archivo_del_clon_ilegible", "dueno_distinto_del_login", "sin_github", "git remote add supcoflow"])
@@ -479,8 +479,8 @@ describe("lo que la skill no hace", () => {
   it("control: el revisor las atrapa", () => {
     for (const mala of [
       "`supcoflow tope --usd 50`",
-      "`npx -y supcoflow@0.12.0 project delete`",
-      "`npx -y supcoflow@0.12.0 proyecto borrar`",
+      "`npx -y supcoflow@0.12.1 project delete`",
+      "`npx -y supcoflow@0.12.1 proyecto borrar`",
       "`supcoflow factory on`",
       "`supcoflow fabrica encender`",
       "`supcoflow access give`",
@@ -551,11 +551,11 @@ describe("el texto está en inglés", () => {
   it("conserva «hablale a la persona en su idioma» (la charla del asistente no es el producto)", () => {
     expect(P(skillMd)).toMatch(/Talk to the person in the language they use/);
   });
-  it("la skill es la 0.8.1 y fija la terminal 0.12.0", () => {
-    expect((encabezadoYaml(skillMd).metadata as Record<string, string>).version).toBe("0.8.1");
-    expect(describir.version).toBe("0.12.0");
+  it("la skill es la 0.8.2 y fija la terminal 0.12.1", () => {
+    expect((encabezadoYaml(skillMd).metadata as Record<string, string>).version).toBe("0.8.2");
+    expect(describir.version).toBe("0.12.1");
     expect(consultasDeDescribe(skillMd)).toContainEqual(expect.objectContaining({ objetivo: "whoami", version: describir.version }));
-    expect(P(skillMd)).toContain('if it says `"version":"0.12.0"`');
+    expect(P(skillMd)).toContain('if it says `"version":"0.12.1"`');
   });
   it.each(textosDeLaSkill)(
     "$ruta: cada `describe` que manda correr nombra un comando del vector, nunca el describe entero (unos 500 a 1.000 tokens, no 36 KB)",
@@ -569,21 +569,21 @@ describe("el texto está en inglés", () => {
   });
   it("control: consultas a describe", () => {
     expect(consultasDeDescribeMalas("First run `supcoflow describe --json`.")).toEqual(["describe entero"]);
-    expect(consultasDeDescribeMalas("Run `npx -y supcoflow@0.12.0 describe --json` once.")).toEqual(["describe entero"]);
+    expect(consultasDeDescribeMalas("Run `npx -y supcoflow@0.12.1 describe --json` once.")).toEqual(["describe entero"]);
     expect(consultasDeDescribeMalas("```\nsupcoflow describe --json\n```")).toEqual(["describe entero"]);
     expect(consultasDeDescribeMalas("Read `describe --json` first.")).toEqual(["describe entero"]);
     expect(consultasDeDescribeMalas("Never read it. Then read `describe --json`.")).toEqual(["describe entero"]);
     expect(consultasDeDescribeMalas("`supcoflow describe deploy --json`")).toEqual(["deploy"]);
     expect(consultasDeDescribeMalas("`describe guide delete`")).toEqual(["guide delete"]);
     expect(consultasDeDescribeMalas("`supcoflow describe whoami --json`")).toEqual([]);
-    expect(consultasDeDescribeMalas("`npx -y supcoflow@0.12.0 describe repo connect --json`")).toEqual([]);
+    expect(consultasDeDescribeMalas("`npx -y supcoflow@0.12.1 describe repo connect --json`")).toEqual([]);
     expect(consultasDeDescribeMalas("`supcoflow describe <command> --json`")).toEqual([]);
     expect(consultasDeDescribeMalas("Never read the whole\n  `describe --json` (about 36 KB).")).toEqual([]);
     expect(consultasDeDescribeMalas("`supcoflow whoami --json` and `.supcoflow/describe`")).toEqual([]);
     expect(consultasDeDescribeMalas("an old 0.7.0 has no `describe`")).toEqual([]);
   });
   it("el vector de describe no trae ni un nombre de comando ni de flag castellano", () => {
-    const crudo = leer(RAIZ, "test", "vectores", "describe-0.12.0.json");
+    const crudo = leer(RAIZ, "test", "vectores", "describe-0.12.1.json");
     for (const castellano of ["quien-soy", "describir", "guia publicar", "instalacion anotar", "--autorizo-gasto", "--permitir", "--modo"])
       expect(crudo, castellano).not.toContain(castellano);
   });
@@ -905,15 +905,15 @@ describe("el README de la instalación (1A.1, fricción 1)", () => {
     expect(readme).toContain(
       "Si lo corre tu asistente de código, instala para ese asistente sin preguntar y reemplaza una instalación anterior de esta skill.",
     );
-    expect(readme).toContain("npm i -g supcoflow@0.12.0");
+    expect(readme).toContain("npm i -g supcoflow@0.12.1");
   });
   it("no pide reiniciar Claude Code (no hay evidencia)", () => {
     expect(readme).not.toMatch(/reinici|restart/i);
   });
-  it("la versión es la 0.8.1, fija la terminal 0.12.0 y avisa que 1B queda para una versión posterior a la 0.8.1", () => {
-    expect(readme).toMatch(/La skill es la `0\.8\.1`/);
-    expect(readme).toMatch(/Fija la terminal en `npx -y supcoflow@0\.12\.0`/);
-    expect(readme).toMatch(/1B.*queda para una versión posterior a la `0\.8\.1`/);
+  it("la versión es la 0.8.2, fija la terminal 0.12.1 y avisa que 1B queda para una versión posterior a la 0.8.2", () => {
+    expect(readme).toMatch(/La skill es la `0\.8\.2`/);
+    expect(readme).toMatch(/Fija la terminal en `npx -y supcoflow@0\.12\.1`/);
+    expect(readme).toMatch(/1B.*queda para una versión posterior a la `0\.8\.2`/);
   });
   it("la 0.5.0 se publicó después de la terminal 0.10.0 en npm, y lo dice el README", () => {
     expect(readme).toMatch(/La `0\.5\.0` se publicó el 2026-11-04, después de la terminal `0\.10\.0` en npm/);
@@ -1924,8 +1924,8 @@ describe("la cuenta de IA del cliente (skill 0.5.0, terminal 0.11.0)", () => {
     expect(ref()).toMatch(/a step that only reads stops nobody/);
   });
 
-  it("P3-3: el comando para la terminal de la persona va en la misma forma que usa la skill (`supcoflow` o `npx -y supcoflow@0.12.0`)", () => {
-    expect(ref()).toMatch(/Give the command in the same form you are using \(plain `supcoflow`, or `npx -y supcoflow@0\.12\.0` if you are running it pinned\)/);
+  it("P3-3: el comando para la terminal de la persona va en la misma forma que usa la skill (`supcoflow` o `npx -y supcoflow@0.12.1`)", () => {
+    expect(ref()).toMatch(/Give the command in the same form you are using \(plain `supcoflow`, or `npx -y supcoflow@0\.12\.1` if you are running it pinned\)/);
   });
 
   it("P3-5: otro 4 de `agents check` se dice con su mensaje; un punto que no pudo leer la cuenta no es de la persona", () => {
@@ -2030,7 +2030,7 @@ describe("la licencia viaja con la skill", () => {
 describe("`/supcoflow guide`: la guía como documentos (guía MVP 3/3)", () => {
   const crudo = leer(CARPETA, "referencias", "guia-en-carpeta.md");
   const ref = () => P(crudo);
-  const d = JSON.parse(leer(RAIZ, "test", "vectores", "describe-0.12.0.json")) as { comandos: { nombre: string; flags: string[]; resumen: string }[] };
+  const d = JSON.parse(leer(RAIZ, "test", "vectores", "describe-0.12.1.json")) as { comandos: { nombre: string; flags: string[]; resumen: string }[] };
   const c = (n: string) => d.comandos.find((x) => x.nombre === n)!;
   it("la terminal fijada trae `guide check` y `guide stale --base`, y la skill los usa tal cual", () => {
     expect(c("guide check")).toBeDefined();
@@ -2197,15 +2197,15 @@ describe("0.7.0: preguntas con opciones, navegador abierto, valores por defecto,
     expect(paso4).toMatch(/Options: "Yes, publish it now \(recommended\)" first, and "Not now" second;\s+"Not now" is never the recommended one, because without a published guide the chat does not turn on/);
     expect(paso4).not.toMatch(/Not now \(recommended\)/);
   });
-  it("la terminal sigue fijada a la 0.12.0", () => {
+  it("la terminal sigue fijada a la 0.12.1", () => {
     expect(consultasDeDescribe(skillMd)).toContainEqual(expect.objectContaining({ objetivo: "whoami", version: describir.version }));
-    expect(describir.version).toBe("0.12.0");
+    expect(describir.version).toBe("0.12.1");
   });
 });
 
-// Skill 0.8.0: terminal 0.12.0 (salidas cortas). `diagnose` y `test` sin autorización devuelven un resumen; la skill pide
+// Skill 0.8.0: terminal 0.12.1 (salidas cortas). `diagnose` y `test` sin autorización devuelven un resumen; la skill pide
 // `--full` donde lee listas, política, cuentas y impedimentos de la máquina, y nunca en el gasto real ni en el seguimiento.
-describe("la terminal 0.12.0: --full donde la skill lee el detalle (skill 0.8.0)", () => {
+describe("la terminal 0.12.1: --full donde la skill lee el detalle (skill 0.8.0)", () => {
   const textos = () => [skillMd, ...readdirSync(join(CARPETA, "referencias")).map((f) => leer(CARPETA, "referencias", f))];
   const comando = (nombre: string) => describir.comandos.find((c) => c.nombre === nombre)!;
   it("la terminal tiene --full en diagnose y en test", () => {
@@ -2234,6 +2234,6 @@ describe("la terminal 0.12.0: --full donde la skill lee el detalle (skill 0.8.0)
     expect(d).toMatch(/maquina: \{ ok, impedimentos: \[\{ codigo, detalle \}\] \}/);
     expect(d).toMatch(/instalacion: \{ ok, total, puntos \}, prueba: \{ listo, puntos \}/);
     expect(d).toMatch(/intento_pendiente: \{ techo_usd, politica \} \| null/);
-    expect(P((JSON.parse(leer(RAIZ, "test", "vectores", "describe-0.12.0.json")) as { comandos: { nombre: string; resumen: string }[] }).comandos.find((c) => c.nombre === "test")!.resumen)).toMatch(/with --full, the whole detail as before: puntos, saldo_usd, tope_usd, comprometido_usd/);
+    expect(P((JSON.parse(leer(RAIZ, "test", "vectores", "describe-0.12.1.json")) as { comandos: { nombre: string; resumen: string }[] }).comandos.find((c) => c.nombre === "test")!.resumen)).toMatch(/with --full, the whole detail as before: puntos, saldo_usd, tope_usd, comprometido_usd/);
   });
 });
